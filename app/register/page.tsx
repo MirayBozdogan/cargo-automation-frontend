@@ -14,7 +14,7 @@ export default function RegisterPage() {
     const [passwordConfirmation, setPasswordConfirmation] = useState("");
     const [error, setError] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [registered, setRegistered] = useState(false);
+    const [registeredEmail, setRegisteredEmail] = useState("");
 
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -33,7 +33,7 @@ export default function RegisterPage() {
             });
             setForm({ name: "", surname: "", email: "", age: "18", tc: "", telNo: "", password: "" });
             setPasswordConfirmation("");
-            setRegistered(true);
+            setRegisteredEmail(form.email.trim());
         } catch (error: unknown) {
             setError(axios.isAxiosError<{ message: string }>(error)
                 ? error.response?.data?.message || "Kayıt yapılamadı. Lütfen tekrar deneyin."
@@ -43,11 +43,15 @@ export default function RegisterPage() {
         }
     };
 
-    if (registered) {
+    if (registeredEmail) {
         return <AuthShell>
-            <h1>Kayıt tamamlandı</h1>
-            <p role="status">Hesabın oluşturuldu. E-posta adresin ve şifrenle giriş yapabilirsin.</p>
-            <Link href="/">Giriş yap</Link>
+            <h1>E-postanı kontrol et</h1>
+            <p role="status" className="notice-success">
+                Hesabın oluşturuldu. <strong>{registeredEmail}</strong> adresine bir doğrulama bağlantısı gönderdik.
+                Bağlantıyı açtıktan sonra giriş yapabilirsin.
+            </p>
+            <p className="auth-description">E-posta gelmediyse giriş ekranında şifrenle giriş yapmayı dene; yeni bağlantı isteme seçeneği orada çıkar.</p>
+            <Link href="/">Giriş ekranına dön</Link>
         </AuthShell>;
     }
 

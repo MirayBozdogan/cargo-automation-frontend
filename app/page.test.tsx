@@ -48,6 +48,34 @@ describe("giriş ekranı", () => {
         expect(localStorage.getItem("signedIn")).toBeNull();
     });
 
+    test("e-postası doğrulanmamış hesapta yeni bağlantı istenebilir", async () => {
+        post.mockRejectedValueOnce(new AxiosError("403", "403", undefined, null,
+            { data: { message: "E-posta adresin henüz doğrulanmadı.", code: "EMAIL_NOT_VERIFIED" }, status: 403, statusText: "", headers: {}, config: {} as never }));
+        post.mockResolvedValueOnce({ data: { message: "Bu adresle doğrulanmamış bir hesap varsa yeni doğrulama bağlantısı gönderildi." } });
+        render(<LoginPage />);
+        fillAndSubmit();
+        expect(await screen.findByRole("alert")).toHaveProperty("textContent", "E-posta adresin henüz doğrulanmadı.");
+        fireEvent.click(screen.getByRole("button", { name: "Doğrulama bağlantısını tekrar gönder" }));
+        expect((await screen.findByRole("status")).textContent).toContain("yeni doğrulama bağlantısı gönderildi");
+        expect(post).toHaveBeenLastCalledWith("/auth/resend-verification", { email: "musteri@example.com" });
+        expect(router.replace).not.toHaveBeenCalled();
+    });
+
+    test("başka hatalarda tekrar gönder seçeneği çıkmaz", async () => {
+        post.mockRejectedValue(new AxiosError("400", "400", undefined, null,
+            { data: { message: "Email veya şifre hatalı." }, status: 400, statusText: "", headers: {}, config: {} as never }));
+        render(<LoginPage />);
+        fillAndSubmit();
+        await screen.findByRole("alert");
+        expect(screen.queryByRole("button", { name: "Doğrulama bağlantısını tekrar gönder" })).toBeNull();
+    });
+
+    test("e-posta değiştikten sonra doğrulama bilgisi görünür", () => {
+        searchParams = new URLSearchParams("email=verify");
+        render(<LoginPage />);
+        expect(screen.getByRole("status").textContent).toContain("Yeni adresine gönderdiğimiz bağlantıyı");
+    });
+
     test("oturum süresi dolduysa bilgi mesajı görünür", () => {
         searchParams = new URLSearchParams("session=expired");
         render(<LoginPage />);

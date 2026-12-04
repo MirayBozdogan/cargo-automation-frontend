@@ -13,7 +13,7 @@ export interface CurrentUser {
 interface AuthSnapshot { key: string; user: CurrentUser | null; error: string }
 interface AuthContextValue {
     user: CurrentUser | null; loading: boolean; error: string;
-    logout: () => void; reload: () => void;
+    logout: () => void; logoutTo: (path: string) => void; reload: () => void;
 }
 const AuthContext = createContext<AuthContextValue | null>(null);
 
@@ -41,16 +41,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return () => { active = false; };
     }, [key]);
     const current = snapshot?.key === key ? snapshot : null;
-    function logout() {
+    function endSession() {
         // HttpOnly çerezi yalnız backend silebilir. İstek başarısız olsa da yerel oturum kapatılır.
         void api.post("/auth/logout").catch(() => undefined);
         clearSignedIn();
+    }
+    function logout() {
+        endSession();
         setSnapshot({ key, user: null, error: "" });
         router.replace("/");
     }
+    // Kullanıcı burada hemen boşaltılmaz; yoksa açık sayfanın "giriş yoksa / adresine git" kontrolü
+    // verilen adresi ezer. Yeni sayfada oturum işareti olmadığı için kullanıcı zaten boş yüklenir.
+    function logoutTo(path: string) {
+        endSession();
+        router.replace(path);
+    }
     return <AuthContext.Provider value={{
         user: current?.user ?? null, loading: !current, error: current?.error ?? "",
-        logout, reload: () => setRevision(value => value + 1),
+        logout, logoutTo, reload: () => setRevision(value => value + 1),
     }}>{children}</AuthContext.Provider>;
 }
 export function useAuth() {
