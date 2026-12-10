@@ -1,13 +1,16 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import type { CurrentUser } from "../components/AuthProvider";
 
 const router = { replace: vi.fn() };
 vi.mock("next/navigation", () => ({ useRouter: () => router }));
 let auth: { user: CurrentUser | null; loading: boolean; error: string };
+const logoutTo = vi.fn();
 vi.mock("../components/AuthProvider", () => ({
-    useAuth: () => ({ ...auth, logout: vi.fn(), reload: vi.fn() }),
+    useAuth: () => ({ ...auth, logout: vi.fn(), logoutTo, reload: vi.fn() }),
 }));
+const post = vi.fn();
+vi.mock("@/lib/api", () => ({ default: { post: (...args: unknown[]) => post(...args) } }));
 
 import ProfilePage from "./page";
 
@@ -17,7 +20,33 @@ const customer: CurrentUser = {
 };
 
 describe("profil ekranı", () => {
-    afterEach(() => { cleanup(); router.replace.mockReset(); });
+    afterEach(() => { cleanup(); router.replace.mockReset(); post.mockReset(); logoutTo.mockReset(); });
+
+    test("tüm cihazlardan çıkış onay ister, sonra oturumları kapatıp girişe döner", async () => {
+        auth = { user: customer, loading: false, error: "" };
+        post.mockResolvedValue({ data: { message: "Bütün cihazlardaki oturumların kapatıldı." } });
+        render(<ProfilePage />);
+        fireEvent.click(screen.getByRole("button", { name: "Tüm cihazlardan çıkış yap" }));
+        expect(post).not.toHaveBeenCalled();
+        fireEvent.click(screen.getByRole("button", { name: "Evet, hepsinden çık" }));
+        await waitFor(() => expect(logoutTo).toHaveBeenCalledWith("/?session=all"));
+        expect(post).toHaveBeenCalledWith("/users/me/logout-all");
+    });
+
+    test("vazgeçilirse istek gitmez; hata olursa oturum açık kalır", async () => {
+        auth = { user: customer, loading: false, error: "" };
+        render(<ProfilePage />);
+        fireEvent.click(screen.getByRole("button", { name: "Tüm cihazlardan çıkış yap" }));
+        fireEvent.click(screen.getByRole("button", { name: "Vazgeç" }));
+        expect(screen.getByRole("button", { name: "Tüm cihazlardan çıkış yap" })).toBeTruthy();
+        expect(post).not.toHaveBeenCalled();
+
+        post.mockRejectedValue(new Error("ağ"));
+        fireEvent.click(screen.getByRole("button", { name: "Tüm cihazlardan çıkış yap" }));
+        fireEvent.click(screen.getByRole("button", { name: "Evet, hepsinden çık" }));
+        expect((await screen.findByRole("alert")).textContent).toContain("Oturumlar kapatılamadı");
+        expect(logoutTo).not.toHaveBeenCalled();
+    });
 
     test("kendi bilgilerini düzenleme bağlantısını gösterir", () => {
         auth = { user: customer, loading: false, error: "" };

@@ -76,6 +76,12 @@ describe("giriş ekranı", () => {
         expect(screen.getByRole("status").textContent).toContain("Yeni adresine gönderdiğimiz bağlantıyı");
     });
 
+    test("tüm cihazlardan çıkıştan sonra bilgi mesajı görünür", () => {
+        searchParams = new URLSearchParams("session=all");
+        render(<LoginPage />);
+        expect(screen.getByRole("status").textContent).toContain("Bütün cihazlardaki oturumların kapatıldı");
+    });
+
     test("oturum süresi dolduysa bilgi mesajı görünür", () => {
         searchParams = new URLSearchParams("session=expired");
         render(<LoginPage />);

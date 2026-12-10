@@ -18,6 +18,9 @@
 .tile:has(a:focus-visible) { outline: 3px solid #2aa596; outline-offset: 2px; }
 .tile span:not(.tileIcon) { color: var(--muted); font-size: 13.5px; }
 .tileIcon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 11px; color: var(--teal); background: var(--teal-soft); }
+.logoutAll { margin: 14px 0 0; font-size: 14px; }
+.logoutAll p { margin: 0 0 10px; color: var(--muted); }
+.logoutAll button + button { margin-left: 8px; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .tile { transition: none; } }

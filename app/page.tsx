@@ -21,6 +21,7 @@ function LoginForm() {
     const searchParams = useSearchParams();
     const sessionExpired = searchParams.get("session") === "expired";
     const emailChanged = searchParams.get("email") === "verify";
+    const loggedOutEverywhere = searchParams.get("session") === "all";
 
     const handleLogin = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -64,6 +65,7 @@ function LoginForm() {
         <h1>Hesabına giriş yap</h1>
         <p className="auth-description">Gönderilerini ve adreslerini yönetmek için giriş yap.</p>
         {sessionExpired && <p role="status">Oturumun sona erdi. Lütfen yeniden giriş yap.</p>}
+        {loggedOutEverywhere && <p role="status" className="notice-success">Bütün cihazlardaki oturumların kapatıldı. Devam etmek için yeniden giriş yap.</p>}
         {emailChanged && <p role="status" className="notice-success">E-posta adresin değişti. Yeni adresine gönderdiğimiz bağlantıyı açtıktan sonra giriş yapabilirsin.</p>}
         <form onSubmit={handleLogin}>
             <fieldset disabled={isSubmitting} className="registration-fields">

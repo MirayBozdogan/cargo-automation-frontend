@@ -1,11 +1,40 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import api from "@/lib/api";
 import { useAuth } from "../components/AuthProvider";
 import { BadgeIcon, LockIcon, PackageIcon, PinIcon, SenderIcon } from "../components/icons";
 import styles from "./page.module.css";
+
+// Yanlışlıkla basılmasın diye iki adımlı: önce ne olacağı söylenir, ikinci düğmeyle onaylanır.
+function LogoutAllSessions() {
+    const { logoutTo } = useAuth();
+    const [confirming, setConfirming] = useState(false);
+    const [working, setWorking] = useState(false);
+    const [error, setError] = useState("");
+    async function logoutAll() {
+        if (working) return;
+        setWorking(true); setError("");
+        try {
+            await api.post("/users/me/logout-all");
+            logoutTo("/?session=all");
+        } catch {
+            setError("Oturumlar kapatılamadı. Lütfen tekrar dene.");
+            setWorking(false);
+        }
+    }
+    if (!confirming) return <p className={styles.logoutAll}>
+        <button className="button-link" type="button" onClick={() => setConfirming(true)}>Tüm cihazlardan çıkış yap</button>
+    </p>;
+    return <div className={styles.logoutAll} role="group" aria-label="Tüm cihazlardan çıkış">
+        <p>Bu cihaz dahil, hesabının açık olduğu bütün cihazlardaki oturumlar kapanır. Devam etmek istiyor musun?</p>
+        {error && <p role="alert" className="deleteError">{error}</p>}
+        <button type="button" onClick={logoutAll} disabled={working}>{working ? "Kapatılıyor..." : "Evet, hepsinden çık"}</button>
+        <button type="button" onClick={() => { setConfirming(false); setError(""); }} disabled={working}>Vazgeç</button>
+    </div>;
+}
 
 export default function ProfilePage() {
     const router = useRouter();
@@ -37,6 +66,7 @@ export default function ProfilePage() {
                         <dt>Rol</dt><dd>{roleLabel}</dd>
                     </dl>
                     <button onClick={logout}>Çıkış yap</button>
+                    <LogoutAllSessions />
                 </section>
                 <nav className={styles.actions} aria-label="Hesap işlemleri">
                     <div className={styles.tile}><span className={styles.tileIcon} aria-hidden="true"><SenderIcon /></span>
