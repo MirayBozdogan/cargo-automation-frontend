@@ -26,7 +26,7 @@ export default function EditUserPage() {
 
 function EditUserForm({ user }: { user: CurrentUser }) {
     const router = useRouter();
-    const { logout, logoutTo, reload } = useAuth();
+    const { logout, reload } = useAuth();
     // API yanıtındaki role, active ve id gibi alanlar güncelleme isteğine taşınmaz.
     const [form, setForm] = useState<UserRequest>({
         name: user.name, surname: user.surname, email: user.email, age: user.age,
@@ -40,13 +40,10 @@ function EditUserForm({ user }: { user: CurrentUser }) {
         setSaving(true); setError("");
         try {
             await api.put(`/users/${user.id}`, form);
-            // JWT konusu e-postadır. Değiştiğinde eski oturum çerezi artık bu hesabı bulamaz.
-            // Yeni adres doğrulanana kadar giriş yapılamaz; giriş ekranı bunu anlatır.
-            if (form.email.trim().toLowerCase() !== user.email.toLowerCase()) {
-                logoutTo("/?email=verify");
-                return;
-            }
-            if (form.email !== user.email) {
+            // Farklı bir adres hemen yazılmaz, doğrulanmayı bekler; oturum sürer, profil uyarı gösterir.
+            // Yalnız büyük/küçük harf değişirse adres hemen değişir; JWT konusu e-posta olduğu için yeniden giriş gerekir.
+            const sameMailbox = form.email.trim().toLowerCase() === user.email.toLowerCase();
+            if (sameMailbox && form.email !== user.email) {
                 logout();
                 return;
             }
@@ -59,7 +56,7 @@ function EditUserForm({ user }: { user: CurrentUser }) {
     }
     return <main>
         <h1>Kullanıcı Düzenle</h1>
-        <p>E-posta adresini değiştirirsen yeni adresine bir doğrulama bağlantısı gönderilir; bağlantıyı açtıktan sonra yeni adresinle giriş yaparsın.</p>
+        <p>E-posta adresini değiştirirsen yeni adresine bir doğrulama bağlantısı gönderilir. Bağlantıyı açana kadar mevcut adresinle giriş yapmaya devam edersin; adresi yanlış yazdıysan burada düzeltebilirsin.</p>
         {error && <p role="alert" className="error-box">{error}</p>}
         <form onSubmit={handleSubmit}><fieldset disabled={saving} className="registration-fields">
             <label htmlFor="editName">Ad</label>

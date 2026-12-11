@@ -56,6 +56,10 @@ export default function ProfilePage() {
                     <p className={styles.meta}>{user.email} · <span className={styles.role}>{roleLabel}</span></p>
                 </div>
             </div>
+            {user.pendingEmail && <p role="status" className="notice-success">
+                Yeni e-posta adresin <strong>{user.pendingEmail}</strong> doğrulanmayı bekliyor. Gelen kutundaki bağlantıyı açana kadar
+                girişte mevcut adresini kullan. Adres yanlışsa <Link href={`/users/${user.id}/edit`}>bilgilerini düzenleyerek</Link> düzeltebilirsin.
+            </p>}
             <div className={styles.layout}>
                 <section className={styles.card} aria-labelledby="profile-details">
                     <h2 id="profile-details">Hesap bilgileri</h2>

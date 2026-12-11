@@ -9,6 +9,8 @@ export interface CurrentUser {
     id: number; name: string; surname: string; email: string;
     age: number; tc: string | null; telNo: string | null;
     role: "USER" | "STAFF" | "ADMIN"; active: boolean;
+    // Doğrulanmayı bekleyen yeni e-posta; doğrulanana kadar giriş mevcut adresle yapılır.
+    pendingEmail?: string | null;
 }
 interface AuthSnapshot { key: string; user: CurrentUser | null; error: string }
 interface AuthContextValue {

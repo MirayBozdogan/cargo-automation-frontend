@@ -70,12 +70,6 @@ describe("giriş ekranı", () => {
         expect(screen.queryByRole("button", { name: "Doğrulama bağlantısını tekrar gönder" })).toBeNull();
     });
 
-    test("e-posta değiştikten sonra doğrulama bilgisi görünür", () => {
-        searchParams = new URLSearchParams("email=verify");
-        render(<LoginPage />);
-        expect(screen.getByRole("status").textContent).toContain("Yeni adresine gönderdiğimiz bağlantıyı");
-    });
-
     test("tüm cihazlardan çıkıştan sonra bilgi mesajı görünür", () => {
         searchParams = new URLSearchParams("session=all");
         render(<LoginPage />);

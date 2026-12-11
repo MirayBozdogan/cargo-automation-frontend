@@ -56,6 +56,18 @@ describe("profil ekranı", () => {
         expect(screen.getByRole("link", { name: "Şifremi değiştir" }).getAttribute("href")).toBe("/profile/password");
     });
 
+    test("bekleyen e-posta değişikliği uyarısını yalnız gerektiğinde gösterir", () => {
+        auth = { user: customer, loading: false, error: "" };
+        const { unmount } = render(<ProfilePage />);
+        expect(screen.queryByText(/doğrulanmayı bekliyor/)).toBeNull();
+        unmount();
+        auth = { user: { ...customer, pendingEmail: "yeni@example.com" }, loading: false, error: "" };
+        render(<ProfilePage />);
+        const notice = screen.getByRole("status");
+        expect(notice.textContent).toContain("yeni@example.com");
+        expect(notice.textContent).toContain("mevcut adresini kullan");
+    });
+
     test("personel yönetimi bağlantısı yalnız yöneticiye görünür", () => {
         auth = { user: customer, loading: false, error: "" };
         const { unmount } = render(<ProfilePage />);
