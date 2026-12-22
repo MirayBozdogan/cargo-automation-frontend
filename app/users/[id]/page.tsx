@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import axios from "axios";
 import api from "@/lib/api";
 import { useAuth, type CurrentUser } from "../../components/AuthProvider";
-import { statusLabels, dateFormat, currency } from "@/lib/shipment-display";
+import { statusLabels, dateFormat, currency, decimal } from "@/lib/shipment-display";
 import StatusBadge from "../../components/StatusBadge";
 import { PinIcon, PlusBoxIcon } from "../../components/icons";
 import styles from "./page.module.css";
@@ -131,7 +131,7 @@ function UserDetailContent({ user }: { user: CurrentUser }) {
                         <td className="mono">{shipment.barcode}</td>
                         <td>{shipment.senderName} {shipment.senderSurname}</td><td>{shipment.receiverName} {shipment.receiverSurname}</td>
                         <td><span className={styles.city}>{shipment.receiverCity} / {shipment.receiverDistrict}</span><br /><span className="muted">{shipment.receiverAddressText}</span></td>
-                        <td>{shipment.weight} kg</td><td>{currency.format(shipment.price)}</td>
+                        <td>{decimal.format(shipment.weight)} kg</td><td>{currency.format(shipment.price)}</td>
                         <td><StatusBadge status={shipment.status} /></td>
                         <td className="muted">{shipment.createdAt ? <time dateTime={shipment.createdAt}>{dateFormat.format(new Date(shipment.createdAt))}</time> : "—"}</td>
                         <td className="muted">{shipment.deliveredAt ? <time dateTime={shipment.deliveredAt}>{dateFormat.format(new Date(shipment.deliveredAt))}</time> : "—"}</td>

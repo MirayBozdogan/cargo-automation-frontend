@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import axios from "axios";
 import api from "@/lib/api";
-import { currency, dateFormat, fullName, type ShipmentStatus } from "@/lib/shipment-display";
+import { currency, dateFormat, decimal, fullName, type ShipmentStatus } from "@/lib/shipment-display";
 import CourierAssignment from "../../components/CourierAssignment";
 import { useAuth } from "../../components/AuthProvider";
 import StatusBadge from "../../components/StatusBadge";
@@ -27,7 +27,7 @@ function location(city: string | null, district: string | null) {
     return [city, district].filter(Boolean).join(" / ") || "—";
 }
 function measurement(value: number | null, unit: string) {
-    return value === null ? "—" : `${value} ${unit}`;
+    return value === null ? "—" : `${decimal.format(value)} ${unit}`;
 }
 function formatTime(value: string | null) {
     return value ? <time dateTime={value}>{dateFormat.format(new Date(value))}</time> : "—";
@@ -124,6 +124,7 @@ function ShipmentDetailView({ id, userId, role }: { id: string; userId: number; 
         }
     }
     const courierName = shipment?.courier ? fullName(shipment.courier.name, shipment.courier.surname) : null;
+    const canDeliver = role === "ADMIN" || shipment?.courier?.id === userId;
     return <main className={styles.page}>
         <Link className={styles.back} href="/operations"><ArrowLeftIcon /> Gönderi listesine dön</Link>
         {loading ? <section className={styles.card}><h1>Gönderi Detayı</h1><p role="status">Gönderi detayı yükleniyor...</p></section>
@@ -156,17 +157,17 @@ function ShipmentDetailView({ id, userId, role }: { id: string; userId: number; 
                             <h2 id="shipment-actions" className={styles.cardTitle}>Gönderi işlemleri</h2>
                             {actionSuccess && <p role="status" className={styles.success}>{actionSuccess}</p>}
                             {actionError && <p role="alert" className="error-box error-400">{actionError}</p>}
-                            {!actionBlocked && nextStepText[shipment.status] && <p className={styles.hint}>{nextStepText[shipment.status]}</p>}
+                            {!actionBlocked && nextStepText[shipment.status] && (shipment.status !== "OUT_FOR_DELIVERY" || canDeliver) && <p className={styles.hint}>{nextStepText[shipment.status]}</p>}
                             {!actionBlocked && shipment.status === "CREATED" && <button className="button-primary" disabled={actionBusy}
                                 onClick={() => performAction("accept")}>{actionBusy ? "İşleniyor..." : "Kabul et"}</button>}
                             {!actionBlocked && shipment.status === "ACCEPTED" && <button className="button-primary" disabled={actionBusy}
                                 onClick={() => performAction("prepare")}>{actionBusy ? "İşleniyor..." : "Dağıtıma hazırla"}</button>}
                             {!actionBlocked && shipment.status === "READY_FOR_DISTRIBUTION" && <CourierAssignment
                                 key={courierRevision} busy={actionBusy} onAssign={courierId => performAction("assign-courier", courierId)} />}
-                            {!actionBlocked && shipment.status === "OUT_FOR_DELIVERY" && (role === "ADMIN" || shipment.courier?.id === userId) &&
+                            {!actionBlocked && shipment.status === "OUT_FOR_DELIVERY" && canDeliver &&
                                 <button className="button-primary" disabled={actionBusy} onClick={() => performAction("deliver")}>
                                     {actionBusy ? "İşleniyor..." : "Teslim edildi olarak kaydet"}</button>}
-                            {shipment.status === "OUT_FOR_DELIVERY" && role !== "ADMIN" && shipment.courier?.id !== userId &&
+                            {shipment.status === "OUT_FOR_DELIVERY" && !canDeliver &&
                                 <p className={styles.hint}>Teslim kaydını yalnız atanan personel veya yönetici yapabilir.</p>}
                             {shipment.status === "DELIVERED" && <p className={styles.done}>Gönderi teslim edildi. İşlem tamamlandı.</p>}
                             <dl className={styles.facts}>

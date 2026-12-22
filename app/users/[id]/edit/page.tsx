@@ -49,7 +49,7 @@ function EditUserForm({ user }: { user: CurrentUser }) {
         } finally { setSaving(false); }
     }
     return <main>
-        <h1>Kullanıcı Düzenle</h1>
+        <h1>Bilgilerimi düzenle</h1>
         <p>E-posta adresini değiştirirsen yeni adresine bir doğrulama bağlantısı gönderilir. Bağlantıyı açana kadar mevcut adresinle giriş yapmaya devam edersin; adresi yanlış yazdıysan burada düzeltebilirsin.</p>
         {error && <p role="alert" className="error-box">{error}</p>}
         <form onSubmit={handleSubmit}><fieldset disabled={saving} className="registration-fields">
@@ -61,7 +61,7 @@ function EditUserForm({ user }: { user: CurrentUser }) {
             <input id="editEmail" type="email" required value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
             <label htmlFor="editAge">Yaş</label>
             <input id="editAge" type="number" min={18} step={1} required value={form.age} onChange={e => setForm({ ...form, age: Number(e.target.value) })} />
-            <label htmlFor="editTc">TC</label>
+            <label htmlFor="editTc">TC kimlik numarası</label>
             <input id="editTc" required inputMode="numeric" pattern="[0-9]{11}" maxLength={11} value={form.tc} onChange={e => setForm({ ...form, tc: e.target.value })} />
             <label htmlFor="editPhone">Telefon</label>
             <input id="editPhone" type="tel" required pattern="05[0-9]{9}" maxLength={11} value={form.telNo} onChange={e => setForm({ ...form, telNo: e.target.value })} />

@@ -81,7 +81,7 @@ function CustomerList() {
                 <div className="filter-grid">
                     <div><label htmlFor="customerName">Ad</label><input id="customerName" maxLength={100} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} /></div>
                     <div><label htmlFor="customerSurname">Soyad</label><input id="customerSurname" maxLength={100} value={form.surname} onChange={e => setForm({ ...form, surname: e.target.value })} /></div>
-                    <div><label htmlFor="customerEmail">E-posta</label><input id="customerEmail" type="text" inputMode="email" maxLength={100} placeholder="E-postanın bir bölümünü yazabilirsin" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} /></div>
+                    <div><label htmlFor="customerEmail">E-posta</label><input id="customerEmail" type="text" inputMode="email" maxLength={100} placeholder="Bir bölümü yeterli" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} /></div>
                     <div><label htmlFor="customerPhone">Telefon</label><input id="customerPhone" type="tel" maxLength={100} value={form.telNo} onChange={e => setForm({ ...form, telNo: e.target.value })} /></div>
                     <div><label htmlFor="customerActive">Hesap durumu</label><select id="customerActive" value={form.active} onChange={e => setForm({ ...form, active: e.target.value })}>
                         <option value="">Tümü</option><option value="true">Aktif</option><option value="false">Pasif</option>

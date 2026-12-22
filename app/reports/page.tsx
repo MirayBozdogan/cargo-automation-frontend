@@ -82,8 +82,8 @@ function ShipmentReportView() {
                         <ul aria-label="Durum dağılımı">
                             {(Object.entries(statusLabels) as [ShipmentStatus, string][]).map(([status, label]) => <li key={status}>
                                 <span className={styles.label}>{label}</span>
-                                <span className={styles.track} aria-hidden="true"><span className={`${styles.bar} ${barTone[status]}`}
-                                    style={{ width: `${Math.round(share(report.statusCounts[status]) * 100)}%` }} /></span>
+                                <span className={styles.track} aria-hidden="true">{report.statusCounts[status] > 0 && <span className={`${styles.bar} ${barTone[status]}`}
+                                    style={{ width: `${Math.round(share(report.statusCounts[status]) * 100)}%` }} />}</span>
                                 <strong>{countFormat.format(report.statusCounts[status])}</strong>
                                 <span className={styles.percent}>{percentFormat.format(share(report.statusCounts[status]))}</span>
                             </li>)}

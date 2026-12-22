@@ -9,7 +9,7 @@
 .user { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .avatar { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; font-size: 13px; font-weight: 700; color: var(--teal); background: #e3f2ef; }
 .userText { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
-.userName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
+.userName { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
 .role { font-size: 12px; opacity: .7; }
 .logout { gap: 6px; min-height: 34px; padding: 6px 12px; font-size: 13px; }
 
@@ -41,8 +41,11 @@
 .sidebarFooter .logout { justify-content: flex-start; color: #dbe6ec; background: transparent; border-color: #ffffff2b; }
 .sidebarFooter .logout:hover:not(:disabled) { color: #fff; background: #ffffff10; border-color: #ffffff45; }
 
+/* Dar masaüstünde müşteri menüsü ikinci satıra düşmesin. */
+@media (max-width: 1140px) {
+  .topAccount .userText, .customerLinks a svg { display: none; }
+}
 @media (max-width: 900px) {
-  .topAccount .userText { display: none; }
   .customerLinks { order: 3; flex-basis: 100%; justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; }
   .topAccount { margin-left: auto; }
 
@@ -56,6 +59,7 @@
 @media (max-width: 520px) {
   .topInner { padding: 10px 14px; }
   .brandText span { display: none; }
-  .topLinks a { padding: 7px 9px; font-size: 13px; }
+  .topLinks { gap: 0; }
+  .topLinks a { padding: 7px 6px; font-size: 13px; }
   .topLinks a svg { display: none; }
 }

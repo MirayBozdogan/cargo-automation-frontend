@@ -6,6 +6,7 @@ import api from "@/lib/api";
 import { PinIcon } from "../components/icons";
 import styles from "./page.module.css";
 import { hasSessionHint } from "@/lib/session";
+import { sortByName } from "@/lib/sort-by-name";
 
 type Location = { id: number; name: string };
 type Address = { id: number; city: Location; district: Location; neighborhood: string; buildingNo: number | null; apartmentNo: number | null };
@@ -33,7 +34,7 @@ export default function AddressesPage() {
             try {
                 const [user, cityResponse] = await Promise.all([api.get<{ id: number }>("/users/me"), api.get<Location[]>("/city")]);
                 const response = await api.get<Address[]>(`/users/${user.data.id}/address`);
-                if (active) { setUserId(user.data.id); setCities(cityResponse.data); setAddresses(response.data); }
+                if (active) { setUserId(user.data.id); setCities(sortByName(cityResponse.data)); setAddresses(response.data); }
             } catch (error) { if (active) setError(message(error, "Adresler yüklenemedi. Sayfayı yenileyerek tekrar deneyebilirsin.")); }
             finally { if (active) setLoading(false); }
         }
@@ -44,7 +45,7 @@ export default function AddressesPage() {
         if (!form.cityId) return;
         let active = true;
         api.get<Location[]>(`/district/city/${form.cityId}`)
-            .then(response => { if (active) setDistricts(response.data); })
+            .then(response => { if (active) setDistricts(sortByName(response.data)); })
             .catch(error => { if (active) setDistrictError(message(error, "İlçeler yüklenemedi. Şehri yeniden seçerek deneyebilirsin.")); })
             .finally(() => { if (active) setDistrictsLoading(false); });
         return () => { active = false; };

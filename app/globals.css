@@ -144,7 +144,7 @@ main.auth-layout { display: grid; grid-template-columns: .95fr 1.05fr; max-width
 .auth-intro { padding: 48px 42px 40px; background: var(--navy); color: #bdd1dc; }
 .auth-intro .eyebrow { color: #8cd7c7; }
 .auth-intro h2 { margin: 0 0 18px; color: #fff; font-size: clamp(28px, 4vw, 42px); line-height: 1.15; letter-spacing: -1.2px; font-weight: 700; }
-.auth-intro > p:not(.eyebrow) { max-width: 310px; font-size: 15px; }
+.auth-intro > p:not(.eyebrow) { color: inherit; max-width: 310px; font-size: 15px; }
 .parcel-art { width: 100%; max-width: 300px; height: 210px; margin: 16px auto 24px; }
 .auth-features { padding-top: 20px; border-top: 1px solid #355061; }
 .auth-features p { display: flex; align-items: center; gap: 16px; margin: 0 0 12px; font-size: 14px; }

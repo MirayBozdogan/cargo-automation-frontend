@@ -5,6 +5,8 @@ import Link from "next/link";
 import axios from "axios";
 import api from "@/lib/api";
 import { hasSessionHint } from "@/lib/session";
+import { decimal } from "@/lib/shipment-display";
+import { sortByName } from "@/lib/sort-by-name";
 import { CheckCircleIcon, PackageIcon, PinIcon, SenderIcon } from "../components/icons";
 import styles from "./page.module.css";
 
@@ -91,7 +93,7 @@ function ShipmentForm({ requestedSenderId }: { requestedSenderId: number | null 
                     if (!sendingUser.active) throw new Error("Pasif müşteri adına gönderi oluşturulamaz.");
                 }
                 const addressResponse = await api.get<Address[]>(`/users/${sendingUser.id}/address`);
-                if (active) { setUser(me.data); setSelectedSender(sendingUser); setCities(cityResponse.data); setDistricts(districtResponse.data); setAddresses(addressResponse.data); }
+                if (active) { setUser(me.data); setSelectedSender(sendingUser); setCities(sortByName(cityResponse.data)); setDistricts(sortByName(districtResponse.data)); setAddresses(addressResponse.data); }
             } catch (error) { if (active) setError(axios.isAxiosError<{ message: string }>(error)
                 ? error.response?.data?.message || "Form bilgileri yüklenemedi."
                 : error instanceof Error ? error.message : "Form bilgileri yüklenemedi."); }
@@ -155,7 +157,7 @@ function ShipmentForm({ requestedSenderId }: { requestedSenderId: number | null 
     if (created) return <main className={styles.created}>
         <span className={styles.createdIcon} aria-hidden="true"><CheckCircleIcon /></span>
         <h1>Gönderi oluşturuldu</h1>
-        <p role="status">Gönderin kaydedildi.</p>
+        <p role="status">{onBehalf ? "Gönderi müşterinin adına kaydedildi." : "Gönderin kaydedildi."}</p>
         <dl className={styles.createdFacts}>
             <div><dt>Takip numarası (barkod)</dt><dd className="mono">{created.barcode}</dd></div>
             <div><dt>Kargo ücreti</dt><dd>{formatPrice(created.price)}</dd></div>
@@ -215,8 +217,8 @@ function ShipmentForm({ requestedSenderId }: { requestedSenderId: number | null 
                     <span>Önizleme ücreti</span>
                     <strong>{formatPrice(currentPreview.price)}</strong>
                     <dl>
-                        <div><dt>Desi</dt><dd>{currentPreview.desi}</dd></div>
-                        <div><dt>Ücrete esas değer</dt><dd>{currentPreview.calculatedValue}</dd></div>
+                        <div><dt>Desi</dt><dd>{decimal.format(currentPreview.desi)}</dd></div>
+                        <div><dt>Ücrete esas değer</dt><dd>{decimal.format(currentPreview.calculatedValue)}</dd></div>
                         <div><dt>Hesaplama türü</dt><dd>{calculatedBy}</dd></div>
                     </dl>
                 </div> : <p className={styles.empty}>{preview ? "Ölçüler değişti. Güncel fiyat için tekrar hesapla." : "Ölçüleri girip fiyatı hesapla."}</p>}
@@ -224,7 +226,7 @@ function ShipmentForm({ requestedSenderId }: { requestedSenderId: number | null 
                 {priceError && <p role="alert" className="error-box error-400">{priceError}</p>}
                 {error && <p role="alert" className="deleteError">{error}</p>}
                 <button type="submit">{saving ? "Kaydediliyor..." : "Gönderi oluştur"}</button>
-                <p className={styles.help}>Gönderi kaydedilirken ücret backend tarafından yeniden hesaplanır.</p>
+                <p className={styles.help}>Kesin ücret, gönderi kaydedilirken yeniden hesaplanır.</p>
             </aside>
         </fieldset></form>
     </main>;
