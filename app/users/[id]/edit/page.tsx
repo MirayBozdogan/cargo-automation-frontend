@@ -26,7 +26,7 @@ export default function EditUserPage() {
 
 function EditUserForm({ user }: { user: CurrentUser }) {
     const router = useRouter();
-    const { logout, reload } = useAuth();
+    const { reload } = useAuth();
     // API yanıtındaki role, active ve id gibi alanlar güncelleme isteğine taşınmaz.
     const [form, setForm] = useState<UserRequest>({
         name: user.name, surname: user.surname, email: user.email, age: user.age,
@@ -41,12 +41,6 @@ function EditUserForm({ user }: { user: CurrentUser }) {
         try {
             await api.put(`/users/${user.id}`, form);
             // Farklı bir adres hemen yazılmaz, doğrulanmayı bekler; oturum sürer, profil uyarı gösterir.
-            // Yalnız büyük/küçük harf değişirse adres hemen değişir; JWT konusu e-posta olduğu için yeniden giriş gerekir.
-            const sameMailbox = form.email.trim().toLowerCase() === user.email.toLowerCase();
-            if (sameMailbox && form.email !== user.email) {
-                logout();
-                return;
-            }
             reload(); router.replace("/profile");
         } catch (error) {
             setError(axios.isAxiosError<{ message: string }>(error)

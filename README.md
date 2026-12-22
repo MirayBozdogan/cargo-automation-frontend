@@ -71,7 +71,7 @@ There is no default shared account. Customers register through Kayıt Ol. To use
 
 Staff/admin create a shipment for a customer from Müşteriler → Adına gönderi oluştur. This opens the same shipment form with the selected customer and permitted addresses. Customers do not see the customer, operation, staff or report management links.
 
-Profilim → Bilgilerimi düzenle opens the own-profile edit route `/users/{id}/edit`. It sends only editable fields. An email change requires signing in again because the JWT subject is the email.
+Profilim → Bilgilerimi düzenle opens the own-profile edit route `/users/{id}/edit`. It sends only editable fields. A new email address is used only after its verification link is opened; until then the current address keeps working.
 
 Profilim → Şifremi değiştir opens `/profile/password`. The form asks for the current password and the new password twice; the repeat field is checked in the browser and is not sent. The backend ends the account's sessions on other devices and sends a new session cookie, so the user stays signed in on this one.
 
