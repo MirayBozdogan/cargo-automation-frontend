@@ -42,7 +42,7 @@ export default function ChangePasswordPage() {
 
     return <main>
         <h1>Şifremi değiştir</h1>
-        <p>Güvenliğin için önce mevcut şifreni gir. Yeni şifre en az 6 karakter olmalı. Şifre değişince diğer cihazlardaki oturumların kapanır.</p>
+        <p>Güvenliğin için önce mevcut şifreni gir. Yeni şifre en az 8 karakter olmalı. Şifre değişince diğer cihazlardaki oturumların kapanır.</p>
         {error && <p role="alert" className="error-box">{error}</p>}
         {done && <p role="status" className="notice-success">Şifren değiştirildi. Diğer cihazlardaki oturumların kapatıldı; bu cihazda oturumun açık kalıyor.</p>}
         <form onSubmit={handleSubmit}><fieldset disabled={saving} className="registration-fields">
@@ -50,10 +50,10 @@ export default function ChangePasswordPage() {
             <input id="currentPassword" type="password" autoComplete="current-password" required
                 value={form.currentPassword} onChange={e => setForm({ ...form, currentPassword: e.target.value })} />
             <label htmlFor="newPassword">Yeni şifre</label>
-            <input id="newPassword" type="password" autoComplete="new-password" required minLength={6}
+            <input id="newPassword" type="password" autoComplete="new-password" required minLength={8}
                 value={form.newPassword} onChange={e => setForm({ ...form, newPassword: e.target.value })} />
             <label htmlFor="repeatPassword">Yeni şifre (tekrar)</label>
-            <input id="repeatPassword" type="password" autoComplete="new-password" required minLength={6}
+            <input id="repeatPassword" type="password" autoComplete="new-password" required minLength={8}
                 value={form.repeatPassword} onChange={e => setForm({ ...form, repeatPassword: e.target.value })} />
             <div><button type="submit">{saving ? "Kaydediliyor..." : "Şifreyi değiştir"}</button>
                 <button type="button" onClick={() => router.push("/profile")}>Profile dön</button></div>

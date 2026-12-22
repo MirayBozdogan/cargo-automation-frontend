@@ -80,11 +80,11 @@ export default function RegisterPage() {
                 <input id="telNo" type="tel" autoComplete="tel" pattern="05[0-9]{9}" maxLength={11}
                     placeholder="05XXXXXXXXX" required value={form.telNo}
                     onChange={e => setForm({ ...form, telNo: e.target.value })} />
-                <label htmlFor="password">Şifre (en az 6 karakter)</label>
-                <input id="password" type="password" autoComplete="new-password" minLength={6} required value={form.password}
+                <label htmlFor="password">Şifre (en az 8 karakter)</label>
+                <input id="password" type="password" autoComplete="new-password" minLength={8} required value={form.password}
                     onChange={e => setForm({ ...form, password: e.target.value })} />
                 <label htmlFor="passwordConfirmation">Şifre tekrar</label>
-                <input id="passwordConfirmation" type="password" autoComplete="new-password" minLength={6} required
+                <input id="passwordConfirmation" type="password" autoComplete="new-password" minLength={8} required
                     value={passwordConfirmation} onChange={e => setPasswordConfirmation(e.target.value)} />
                 {error && <p role="alert" className="deleteError">{error}</p>}
                 <button className="button-primary" type="submit">{isSubmitting ? "Kaydediliyor..." : "Kayıt ol"}</button>

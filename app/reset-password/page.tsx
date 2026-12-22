@@ -45,14 +45,14 @@ function ResetPasswordForm() {
     return <>
         <p className="eyebrow">YENİ ŞİFRE</p>
         <h1>Yeni şifreni belirle</h1>
-        <p className="auth-description">En az 6 karakter. Şifre değişince açık olan bütün oturumların kapanır.</p>
+        <p className="auth-description">En az 8 karakter. Şifre değişince açık olan bütün oturumların kapanır.</p>
         <form onSubmit={handleSubmit}>
             <fieldset disabled={saving} className="registration-fields">
                 <label htmlFor="resetNewPassword">Yeni şifre</label>
-                <input id="resetNewPassword" type="password" autoComplete="new-password" required minLength={6}
+                <input id="resetNewPassword" type="password" autoComplete="new-password" required minLength={8}
                     value={form.newPassword} onChange={e => setForm({ ...form, newPassword: e.target.value })} />
                 <label htmlFor="resetRepeatPassword">Yeni şifre (tekrar)</label>
-                <input id="resetRepeatPassword" type="password" autoComplete="new-password" required minLength={6}
+                <input id="resetRepeatPassword" type="password" autoComplete="new-password" required minLength={8}
                     value={form.repeatPassword} onChange={e => setForm({ ...form, repeatPassword: e.target.value })} />
                 {error && <p role="alert" className="deleteError">{error}</p>}
                 <button className="button-primary" type="submit">{saving ? "Kaydediliyor..." : "Şifreyi değiştir"}</button>

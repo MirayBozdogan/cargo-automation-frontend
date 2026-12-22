@@ -38,8 +38,8 @@ export default function StaffForm({ staff, busy, onSave, onCancel }: StaffFormPr
                 <label htmlFor="staffTc">TC kimlik numarası</label><input id="staffTc" required inputMode="numeric" pattern="[0-9]{11}" maxLength={11} value={form.tc} onChange={e => setForm({ ...form, tc: e.target.value })} />
                 <label htmlFor="staffPhone">Telefon</label><input id="staffPhone" required type="tel" pattern="05[0-9]{9}" maxLength={11} placeholder="05XXXXXXXXX" autoComplete="off" value={form.telNo} onChange={e => setForm({ ...form, telNo: e.target.value })} />
                 {!staff && <>
-                    <label htmlFor="staffPassword">İlk giriş şifresi (en az 6 karakter)</label><input id="staffPassword" required type="password" autoComplete="new-password" minLength={6} maxLength={72} value={password} onChange={e => setPassword(e.target.value)} />
-                    <label htmlFor="staffPasswordConfirmation">Şifre tekrar</label><input id="staffPasswordConfirmation" required type="password" autoComplete="new-password" minLength={6} maxLength={72} value={confirmation} onChange={e => setConfirmation(e.target.value)} />
+                    <label htmlFor="staffPassword">İlk giriş şifresi (en az 8 karakter)</label><input id="staffPassword" required type="password" autoComplete="new-password" minLength={8} maxLength={72} value={password} onChange={e => setPassword(e.target.value)} />
+                    <label htmlFor="staffPasswordConfirmation">Şifre tekrar</label><input id="staffPasswordConfirmation" required type="password" autoComplete="new-password" minLength={8} maxLength={72} value={confirmation} onChange={e => setConfirmation(e.target.value)} />
                 </>}
                 {error && <p role="alert" className="deleteError">{error}</p>}
                 <div><button type="submit">{busy ? "Kaydediliyor..." : staff ? "Değişiklikleri kaydet" : "Personeli ekle"}</button>
