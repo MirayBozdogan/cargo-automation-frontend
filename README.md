@@ -89,7 +89,11 @@ The price preview uses the backend calculation, and saving recalculates the pric
 
 The backend stores the JWT in an `HttpOnly` cookie on login, so page JavaScript cannot read it; the Axios client sends it with `withCredentials`. The browser keeps only a non-secret `signedIn` marker in localStorage to skip the session check for visitors who never signed in. The shared AuthProvider reads `/users/me` for the current account and role. A rejected/expired session clears the marker and returns to login; Çıkış yap asks the backend to expire the cookie. Server-side authorization remains authoritative even when a menu link is hidden.
 
-Şifremi unuttum on the login screen opens `/forgot-password`. It always shows the same message, whether or not the address has an account. The emailed link opens `/reset-password?token=...`; the link is valid for 30 minutes and only once, and a successful reset ends every open session of the account. Locally the emails are caught by Mailpit (see the backend README). After too many wrong passwords or link requests the API answers `429`; the login screen shows how many minutes to wait.
+Şifremi unuttum on the login screen opens `/forgot-password`. It always shows the same message, whether or not the address has an account. The emailed link opens `/reset-password?token=...`; the link is valid for 30 minutes and only once, and a successful reset ends every open session of the account. The reset and verification pages read the token and remove it from the address bar. Locally the emails are caught by Mailpit (see the backend README). After too many wrong passwords or link requests the API answers `429`; the login screen shows how many minutes to wait.
+
+## Security headers
+
+`next.config.ts` sends a Content Security Policy and related headers with every page. Scripts, styles and fonts load only from this app, requests go only to the app and the `NEXT_PUBLIC_API_URL` origin, and other sites cannot embed the pages in a frame.
 
 ## Checks and production build
 
@@ -102,6 +106,8 @@ npm run start
 
 `npm test` runs the Vitest unit tests once (`npm run test:watch` keeps them running). They cover the API client's cookie/401 handling, the session marker, login, logout and the profile screen; they do not start the backend.
 
+GitHub Actions runs lint, tests and the build on every push to `main` and on pull requests.
+
 The default build uses Turbopack. `npm run start` serves the compiled frontend on port 3000; keep the backend running separately. The backend's automated tests and isolated test command are documented in its repository.
 
 To inspect dependency advisories for your installed lockfile:
@@ -111,7 +117,7 @@ npm audit
 npm audit --omit=dev
 ```
 
-On 8 November 2026, `npm audit --omit=dev` reported no advisories; the full audit reported 8 moderate findings in the development lint dependency chain. No high or critical findings were reported. Audit results can change as new advisories are published; these checks are not a complete security assessment.
+On 22 December 2026, both commands reported no advisories. Audit results can change as new advisories are published; these checks are not a complete security assessment.
 
 ## First-version scope
 

@@ -29,6 +29,19 @@ describe("yeni şifre ekranı", () => {
         expect(localStorage.getItem("signedIn")).toBeNull();
     });
 
+    test("anahtarı adres çubuğundan siler ama gönderirken kullanır", async () => {
+        window.history.replaceState(null, "", "/reset-password?token=abc123");
+        post.mockResolvedValue({ data: { message: "Şifren değiştirildi." } });
+        const view = render(<ResetPasswordPage />);
+        expect(window.location.pathname + window.location.search).toBe("/reset-password");
+        // Next, adres değişince arama parametrelerini de boşaltır; form açık kalmalı.
+        searchParams = new URLSearchParams();
+        view.rerender(<ResetPasswordPage />);
+        submit("yeni-sifre-2", "yeni-sifre-2");
+        await screen.findByRole("status");
+        expect(post).toHaveBeenCalledWith("/auth/reset-password", { token: "abc123", newPassword: "yeni-sifre-2" });
+    });
+
     test("şifreler farklıysa istek atmaz", () => {
         render(<ResetPasswordPage />);
         submit("yeni-sifre-2", "yeni-sifre-3");

@@ -2,14 +2,14 @@
 
 import { Suspense, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import axios from "axios";
 import api from "@/lib/api";
+import { useLinkToken } from "@/lib/link-token";
 import { clearSignedIn } from "@/lib/session";
 import AuthShell from "../components/AuthShell";
 
 function ResetPasswordForm() {
-    const token = useSearchParams().get("token") ?? "";
+    const token = useLinkToken();
     const [form, setForm] = useState({ newPassword: "", repeatPassword: "" });
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");

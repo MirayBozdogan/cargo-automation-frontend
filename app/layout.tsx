@@ -10,8 +10,8 @@ const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter",
 const mono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Cargo Automation",
-  description: "Cargo Automation",
+  title: { default: "Kargo Otomasyonu", template: "%s | Kargo Otomasyonu" },
+  description: "Gönderi oluşturma, takip ve dağıtım yönetimi",
 };
 
 export default function RootLayout({

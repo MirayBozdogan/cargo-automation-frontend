@@ -2,13 +2,13 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import axios from "axios";
 import api from "@/lib/api";
+import { useLinkToken } from "@/lib/link-token";
 import AuthShell from "../components/AuthShell";
 
 function VerifyEmail() {
-    const token = useSearchParams().get("token") ?? "";
+    const token = useLinkToken();
     const [result, setResult] = useState<{ ok: boolean; message: string } | null>(null);
     // Bağlantı tek kullanımlıktır; geliştirme modunda effect iki kez çalışsa da istek bir kez gider.
     const sent = useRef(false);

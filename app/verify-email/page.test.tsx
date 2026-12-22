@@ -15,9 +15,11 @@ describe("e-posta doğrulama ekranı", () => {
 
     test("bağlantıdaki anahtarı bir kez gönderir ve başarıyı gösterir", async () => {
         searchParams = new URLSearchParams("token=abc123");
+        window.history.replaceState(null, "", "/verify-email?token=abc123");
         post.mockResolvedValue({ data: { message: "E-posta adresin doğrulandı. Artık giriş yapabilirsin." } });
         render(<StrictMode><VerifyEmailPage /></StrictMode>);
         expect(await screen.findByRole("heading", { name: "E-posta doğrulandı" })).toBeTruthy();
+        expect(window.location.search).toBe("");
         expect(post).toHaveBeenCalledTimes(1);
         expect(post).toHaveBeenCalledWith("/auth/verify-email", { token: "abc123" });
         expect(screen.getByRole("link", { name: "Giriş yap" }).getAttribute("href")).toBe("/");
